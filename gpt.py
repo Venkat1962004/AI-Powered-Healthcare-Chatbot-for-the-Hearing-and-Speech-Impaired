@@ -1,3 +1,4 @@
+import os
 import cv2
 import numpy as np
 import tensorflow as tf
@@ -6,6 +7,7 @@ import pickle
 from collections import deque
 import pyttsx3
 from openai import AzureOpenAI
+from dotenv import load_dotenv
 
 # === Load ASL model ===
 model = load_model('my_model.keras')
@@ -16,10 +18,10 @@ with open('class_indices.pkl', 'rb') as f:
 labels = [None] * len(class_indices)
 for label, idx in class_indices.items():
     labels[idx] = label
-
+load_dotenv()
 # === Azure OpenAI Setup ===
 client = AzureOpenAI(
-    api_key="1Zz65AexHtUXdqRnZB1Nm79eHICIDk4VV1jVDQ8dw36u0C8QsWKWJQQJ99BFACHYHv6XJ3w3AAAAACOG83X6",
+    API_KEY = os.getenv("AZURE_API_KEY")
     api_version="2025-01-01-preview",
     azure_endpoint="https://amen-mbsyxyt9-eastus2.cognitiveservices.azure.com/"
 )
