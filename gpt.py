@@ -9,6 +9,24 @@ import pyttsx3
 from openai import AzureOpenAI
 from dotenv import load_dotenv
 
+# === Load environment variables ===
+load_dotenv()
+
+api_key = os.getenv("AZURE_AI_KEY")
+endpoint = os.getenv("AZURE_ENDPOINT")
+
+if not api_key or not endpoint:
+    raise ValueError("❌ Missing AZURE_AI_KEY or AZURE_ENDPOINT in .env file")
+
+print("✅ Azure key and endpoint loaded successfully")
+
+# === Azure OpenAI Setup ===
+client = AzureOpenAI(
+    api_key=api_key,
+    api_version="2025-01-01-preview",
+    azure_endpoint=endpoint
+)
+
 # === Load ASL model ===
 model = load_model('my_model.keras')
 
@@ -18,13 +36,6 @@ with open('class_indices.pkl', 'rb') as f:
 labels = [None] * len(class_indices)
 for label, idx in class_indices.items():
     labels[idx] = label
-load_dotenv()
-# === Azure OpenAI Setup ===
-client = AzureOpenAI(
-    API_KEY = os.getenv("AZURE_API_KEY")
-    api_version="2025-01-01-preview",
-    azure_endpoint="https://amen-mbsyxyt9-eastus2.cognitiveservices.azure.com/"
-)
 
 # === Webcam and UI Setup ===
 cap = cv2.VideoCapture(0)
